@@ -1,7 +1,7 @@
 import argparse
+import uvicorn
 import sys
 from src.ingestion.pipeline import run_ingestion_pipeline
-from src.api.server import start_api
 
 def main():
     parser = argparse.ArgumentParser(description="Internal Research Analyst")
@@ -16,7 +16,11 @@ def main():
     
     elif args.command == "api":
         print("Starting API server...")
-        start_api()
 
 if __name__ == "__main__":
-    main()
+    uvicorn.run(
+        "src.api.server:app",
+        host="127.0.0.1",
+        port = 8000,
+        reload = True
+    )

@@ -7,7 +7,7 @@ load_dotenv()
 BASE_DIR = Path(__file__).resolve().parents[2]
 
 VECTORSTORE_PATH = os.getenv("VECTORSTORE_PATH", str(BASE_DIR / "vectorstore" / "chroma"))
-API_KEY = os.getenv("API_KEY",None)
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY",None)
 CHAT_MODEL = os.getenv("CHAT_MODEL", "gpt-4o-mini")
 EMBED_MODEL = os.getenv("EMBED_MODEL", "text-embedding-3-small")
 

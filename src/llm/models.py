@@ -1,7 +1,7 @@
 from typing import List, Dict, Any
 from langchain_openai import ChatOpenAI
 from langchain_core.messages import HumanMessage, AIMessage, SystemMessage
-from ..config.settings import API_KEY, CHAT_MODEL
+from ..config.settings import OPENAI_API_KEY, CHAT_MODEL
 from ..config.logger import get_logger
 import os
 
@@ -11,7 +11,7 @@ class LLM:
     def __init__(self, model_name: str = None, tempurature: float = 0.0):
         self.model_name = model_name or CHAT_MODEL
         self.temperature = tempurature
-        api_key = API_KEY or os.getenv("OPENAI_API_KEY")
+        api_key = OPENAI_API_KEY or os.getenv("OPENAI_API_KEY")
         if not api_key:
             logger.warning("No OPENAI_API_KEY provided. LLM may not work properly.")
         self.client = ChatOpenAI(model_name=self.model_name, temperature=self.temperature)
